@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิธีทำคลิปปักตะกร้า: ถ่ายเอง ตัดต่อด้วย Claude พากย์เสียงตัวเอง</title>
+<meta name="description" content="ขั้นตอนทำคลิปขายของปักตะกร้า TikTok และ Shopee: ถ่ายเอง ส่งให้ Claude ตัดต่อ พากย์ด้วย Gemini TTS แล้วแปลงเป็นเสียงตัวเองด้วย RVC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface2:#efede6; --ink:#1d1d1b; --muted:#5f5d57; --line:#dedbd2;
+  --accent:#c2410c; --accent-soft:#fdeee4; --ok:#15803d; --ok-soft:#e5f4ea; --warn:#a16207; --warn-soft:#fbf1d9;
+  --bad:#b91c1c; --bad-soft:#fbe7e7; --code:#2a2a27; --codeink:#f1efe8;
+  --yt:#c2410c; --fb:#2563eb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151513; --surface:#1e1e1b; --surface2:#262622; --ink:#ecebe6; --muted:#a3a19a; --line:#34332e;
+    --accent:#fb923c; --accent-soft:#3a2416; --ok:#4ade80; --ok-soft:#16301f; --warn:#facc15; --warn-soft:#332a10;
+    --bad:#f87171; --bad-soft:#3a1717; --code:#0e0e0d; --codeink:#ecebe6; --yt:#fb923c; --fb:#60a5fa;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151513; --surface:#1e1e1b; --surface2:#262622; --ink:#ecebe6; --muted:#a3a19a; --line:#34332e;
+  --accent:#fb923c; --accent-soft:#3a2416; --ok:#4ade80; --ok-soft:#16301f; --warn:#facc15; --warn-soft:#332a10;
+  --bad:#f87171; --bad-soft:#3a1717; --code:#0e0e0d; --codeink:#ecebe6; --yt:#fb923c; --fb:#60a5fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "IBM Plex Sans Thai",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,monospace}
+code{background:var(--surface2);padding:.1em .4em;border-radius:5px;font-size:.88em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:32px 0;font-size:14.5px}
+nav.toc b{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line)}
+nav.toc a:hover{color:var(--ink);border-color:var(--accent)}
+main{padding:32px 0 80px;min-width:0}
+header.hero{padding:40px 0 24px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--accent)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.25;margin:8px 0 14px;font-weight:700}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin:0}
+h2{font-size:28px;line-height:1.35;margin:64px 0 6px;scroll-margin-top:16px}
+h2 .n{color:var(--accent);margin-right:10px}
+h3{font-size:20px;margin:32px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .v{font-size:30px;font-weight:700;line-height:1.2}
+.stat .l{font-size:14px;color:var(--muted)}
+.note{border-radius:12px;padding:14px 18px;margin:16px 0;border:1px solid transparent}
+.note.ok{background:var(--ok-soft)} .note.warn{background:var(--warn-soft)} .note.bad{background:var(--bad-soft)} .note.acc{background:var(--accent-soft)}
+.note b:first-child{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface2)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:16px 0}
+.tbl table td:first-child{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.t1{background:var(--ok-soft);color:var(--ok)} .t2{background:var(--warn-soft);color:var(--warn)} .t3{background:var(--bad-soft);color:var(--bad)}
+.pre{position:relative;margin:12px 0 18px}
+.pre pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;margin:0;overflow-x:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.pre .lbl{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.copy{position:absolute;top:30px;right:8px;font:500 12px "IBM Plex Sans Thai";background:#ffffff1a;color:var(--codeink);border:1px solid #ffffff33;border-radius:7px;padding:3px 10px;cursor:pointer}
+.copy:hover{background:#ffffff33}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f;margin:18px 0}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;position:relative}
+.flow div::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;margin-right:8px}
+.flow div small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.who{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;margin-left:4px}
+.who.c{background:var(--accent-soft);color:var(--accent)} .who.h{background:var(--surface2);color:var(--muted)}
+.bars{display:grid;gap:12px}
+.bar .t{font-size:14.5px;margin-bottom:4px}
+.bar .row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.bar .row i{display:block;height:10px;border-radius:5px;min-width:2px}
+.bar .yt i{background:var(--yt)} .bar .fb i{background:var(--fb)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin:6px 0 14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .y::before{background:var(--yt)} .legend .f::before{background:var(--fb)}
+.lesson{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lesson .k{font-size:22px;font-weight:700;color:var(--accent);line-height:1.4}
+.lesson h4{margin:0;font-size:17.5px}
+.lesson p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+.dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.theme{position:fixed;right:16px;bottom:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 13px "IBM Plex Sans Thai";cursor:pointer;z-index:5}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.toc{position:static;max-height:none;padding:16px 0 0;columns:2;font-size:14px}
+  nav.toc b{column-span:all}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .g2,.g3{grid-template-columns:1fr}
+  nav.toc{columns:1}
+  .stat .v{font-size:25px}
+}
+.timeline{position:relative;margin:18px 0 8px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;margin:0 0 18px}
+.tl::before{content:"";position:absolute;left:-25px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl .d{font-size:13px;font-weight:600;color:var(--accent)}
+.tl h4{margin:0;font-size:17.5px}
+.tl p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+.genre{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.genre h4{margin:0 0 6px;font-size:18px}
+.genre dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14.5px}
+.genre dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.genre dd{margin:0}
+.fill{background:var(--warn-soft);color:var(--warn);border:1px dashed var(--warn);border-radius:6px;padding:0 6px;font-weight:600}
+.byline{font-size:13px;color:var(--muted);margin-bottom:14px}
+.qa h4{margin:0 0 4px;font-size:17px}
+.qa p{margin:0;color:var(--muted);font-size:15.5px}
+</style>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="สารบัญ">
+  <b>สารบัญ</b>
+  <a href="#overview">1. ภาพรวม</a>
+  <a href="#results">2. ผลจริงที่ได้</a>
+  <a href="#flow">3. ขั้นตอนทั้งหมด</a>
+  <a href="#shoot">4. ถ่ายคลิปยังไง</a>
+  <a href="#script">5. เขียนบท</a>
+  <a href="#voice">6. ทำเสียงพากย์</a>
+  <a href="#rvc">7. เทรนเสียงตัวเอง (RVC)</a>
+  <a href="#edit">8. ประกอบคลิป</a>
+  <a href="#qa">9. ตรวจก่อนส่ง</a>
+  <a href="#post">10. โพสต์ + ปักตะกร้า</a>
+  <a href="#measure">11. วัดผล</a>
+  <a href="#tools">12. เครื่องมือ + โมเดลทั้งหมด</a>
+  <a href="#traps">13. กับดักที่เจอ</a>
+  <a href="#prompts">14. ประโยคสั่ง Claude</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="byline">จัดทำโดย บิ๊ก ช่องดูมาให้แล้ว และเพจล้วงตะกร้า (อัปเดต 8 ธ.ค. 2569)</div>
+  <div class="eyebrow">สรุปวิธีทำงาน</div>
+  <h1>คลิปขายของปักตะกร้า<br>ถ่ายเอง ให้ Claude ตัดต่อ พากย์เป็นเสียงตัวเอง</h1>
+  <p class="lead">เจ้าของถ่ายวิดีโอสินค้าด้วยมือถือแล้วส่งไฟล์ให้ Claude ใน VS Code ที่เหลือ Claude ทำให้ทั้งหมด: ดูฟุตเทจ เขียนบท ทำเสียงพากย์ แปลงเป็นเสียงเจ้าของ ประกอบคลิปพร้อมซับ แล้วเตรียมแคปชันไว้ให้โพสต์ หน้านี้รวมทุกขั้น โมเดลที่ใช้ ค่าที่ตั้ง และบทเรียนที่เจอมาจริง เพื่อให้คนที่รับไปทำต่อได้เลย</p>
+</header>
+
+<!-- 1 OVERVIEW -->
+<h2 id="overview"><span class="n">1</span>ภาพรวม</h2>
+<p class="sub">ทำมาแล้ว 2 ที่ ใช้ขั้นตอนเดียวกัน ต่างกันแค่เสียงพากย์</p>
+<div class="grid g2">
+  <div class="card"><b>A. เพจล้วงตะกร้า (เพจขายของล้วน)</b>
+    <ul style="margin:8px 0 0">
+      <li>เปิด 28 ส.ค. 2569 สโลแกน "ของที่คุณไม่รู้ว่ามีขาย"</li>
+      <li>ลง TikTok, Shopee Video และ Facebook Reels</li>
+      <li>เสียงพากย์ = <b>Gemini TTS ล้วน ไม่แปลงเสียง</b> เสียงผู้หญิง Aoede (คลิปแรกๆ ใช้เสียงผู้ชาย Achird)</li>
+      <li>ทำไปแล้ว 12 คลิป</li>
+    </ul>
+  </div>
+  <div class="card"><b>B. คลิปขายของในช่องดูมาให้แล้ว</b>
+    <ul style="margin:8px 0 0">
+      <li>เริ่ม 25 พ.ย. 2569 แทรกในช่องเล่าเรื่อง ประมาณ 1 คลิปขายของ ต่อคลิปปกติ 4 ถึง 5 คลิป</li>
+      <li>ลงแค่ TikTok (ปักตะกร้า) และ Shopee Video ไม่ลง FB และ YouTube</li>
+      <li>เสียงพากย์ = <b>Gemini TTS เสียง Puck แล้วแปลงเป็นเสียงเจ้าของช่องด้วย RVC</b> ให้เสียงตรงกับคลิปปกติของช่อง</li>
+      <li>ทำไปแล้ว S01, S03, S04</li>
+    </ul>
+  </div>
+</div>
+<div class="note acc"><b>หลักคิดของงานนี้</b>เจ้าของไม่ต้องออกหน้า ไม่ต้องพูดเอง ไม่ต้องตัดต่อเอง หน้าที่ของเจ้าของมีแค่ 3 อย่าง: ถ่ายของจริงที่ซื้อมาใช้เอง, ยืนยันข้อเท็จจริงของสินค้า, ฟังและอนุมัติก่อนโพสต์ ส่วนที่เหลือเป็นงานของ Claude</div>
+
+<!-- 2 RESULTS -->
+<h2 id="results"><span class="n">2</span>ผลจริงที่ได้</h2>
+<div class="grid g4">
+  <div class="stat"><div class="v">77.2K</div><div class="l">วิว TikTok คลิปชั้นวางรองเท้า (ล้วงตะกร้า คลิป 3) สูงกว่าคลิปอื่นในเพจ 13 เท่า</div></div>
+  <div class="stat"><div class="v">1,069</div><div class="l">ผู้ติดตาม TikTok ล้วงตะกร้า ภายใน 9 วัน ผ่านเกณฑ์ปักตะกร้า</div></div>
+  <div class="stat"><div class="v">0.97%</div><div class="l">คนกดตะกร้าต่อคนเห็น (ช่วงแรก ก่อนมีประโยคชวนกดในคลิป)</div></div>
+  <div class="stat"><div class="v">1.8%</div><div class="l">คนกดแล้วซื้อจริง</div></div>
+</div>
+<p><b>คลิปที่ได้ผลที่สุด = ของใช้ในบ้านที่แก้ปัญหาจริง และเห็นผลใน 3 วินาทีแรก</b> เช่น รองเท้ากองหน้าประตูแล้วเก็บเข้าชั้นได้หมด, ที่วางแขนเก้าอี้หนังลอกแล้วสวมเบาะทับ, ประตูบานเลื่อนไม่มีมือจับแล้วติดมือจับแบบไม่ต้องเจาะ</p>
+<div class="note warn"><b>ตัวคอขวดคือการกดตะกร้า ไม่ใช่ยอดวิว</b>ช่วงแรกคลิปไม่มีประโยคชวนกด คนดูจบแต่ไม่กด ตอนนี้ทุกคลิปปิดท้ายด้วยเสียงพูด 1 ประโยค เช่น "ใครที่วางแขนลอกเหมือนผม กดตะกร้าได้เลยครับ"</div>
+
+<!-- 3 FLOW -->
+<h2 id="flow"><span class="n">3</span>ขั้นตอนทั้งหมด</h2>
+<p class="sub"><span class="who h">คน</span> = เจ้าของทำ <span class="who c">Claude</span> = Claude ทำ ใช้เวลาฝั่งเจ้าของประมาณ 20 ถึง 30 นาทีต่อคลิป (ส่วนใหญ่คือถ่าย)</p>
+<div class="flow">
+  <div>เลือกสินค้า <span class="who h">คน</span><small>ของที่ซื้อมาใช้เองจริง แก้ปัญหาที่เห็นภาพชัด</small></div>
+  <div>วางแผนช็อต <span class="who c">Claude</span><small>เขียน SHOTLIST.md ว่าต้องถ่ายอะไร มุมไหน กี่วินาที</small></div>
+  <div>ถ่ายวิดีโอ <span class="who h">คน</span><small>แนวตั้ง ไม่เห็นหน้า วางไฟล์ใน raw/ พร้อมแคปจอหน้าสินค้า</small></div>
+  <div>ดูฟุตเทจ <span class="who c">Claude</span><small>ทำแผ่นภาพย่อ (contact sheet) หาช่วงที่ใช้ได้ ตัดช่วงที่เห็นหน้า/ทีวี</small></div>
+  <div>ถามข้อเท็จจริง <span class="who c">Claude</span> <span class="who h">คน</span><small>ประกอบยังไง มีกี่แบบ ใช้แล้วจริงไหม ห้ามเดาจากภาพ</small></div>
+  <div>ร่างบท <span class="who c">Claude</span><small>ไม่เกิน 11 บรรทัด จับคู่บรรทัดกับช็อต ส่งให้เจ้าของดู</small></div>
+  <div>อนุมัติบท <span class="who h">คน</span><small>แก้คำที่ไม่ใช่ ยืนยันจุดขาย</small></div>
+  <div>ทำเสียง <span class="who c">Claude</span><small>Gemini TTS แล้วแปลงเสียงด้วย RVC ลบลมหายใจ ตัดเสียงป๊อก</small></div>
+  <div>ถอดเสียงตรวจ <span class="who c">Claude</span><small>faster-whisper หาคำที่เพี้ยน และได้เวลาของทุกคำไว้ตั้งซับ</small></div>
+  <div>ประกอบคลิป <span class="who c">Claude</span><small>ffmpeg + ซับไทยเรนเดอร์ด้วย Chrome + เพลงประกอบ</small></div>
+  <div>ตรวจคลิป <span class="who c">Claude</span><small>contact sheet ทุกช็อต ซูมดูซับ วัดเสียงท้ายคลิป</small></div>
+  <div>ฟัง + โพสต์ <span class="who h">คน</span><small>ใช้ UPLOAD.md ที่มีชื่อคลิป แคปชัน และเช็กลิสต์ปักตะกร้า</small></div>
+</div>
+<h3>โครงโฟลเดอร์ของ 1 คลิป</h3>
+<div class="pre"><div class="lbl">shop/S03_armrest/</div><pre>SHOTLIST.md        รายการช็อตที่ให้เจ้าของถ่าย
+raw/               ไฟล์จากมือถือ (ห้ามแก้)
+source/            ไฟล์ที่ครอปแล้ว เช่น ครอปหน้าคนออก
+script_draft.md    ตารางบท: บรรทัดพูด + ช็อตที่ใช้ + ข้อเท็จจริงที่ยืนยันแล้ว
+script.txt         บทที่อนุมัติแล้ว (ใช้เจนเสียง)
+vo/                เสียง TTS ดิบ, เสียงที่แปลงแล้ว, ไฟล์เวลาคำ .words.json
+caps.txt           ซับทีละบรรทัด
+caps_timed.json    ซับพร้อมเวลาเริ่ม-จบ
+build.py           แผนตัดต่อ: ช็อตไหน ตั้งแต่วินาทีไหน ถึงไหน
+out/               คลิปที่เสร็จ .mp4
+UPLOAD.md          ชื่อคลิป แคปชัน แฮชแท็ก เครดิตเพลง เช็กลิสต์ตอนโพสต์</pre></div>
+
+<!-- 4 SHOOT -->
+<h2 id="shoot"><span class="n">4</span>ถ่ายคลิปยังไง</h2>
+<p>ก่อนถ่ายทุกครั้ง ให้ Claude เขียน <code>SHOTLIST.md</code> ก่อน แล้วถ่ายตามนั้น ตัวอย่างจากคลิปชั้นวางรองเท้า:</p>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>ช็อต</th><th>วิธีถ่าย</th><th>ยาว</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>ปัญหา</b> รองเท้ากองระเกะระกะหน้าประตู (ฮุก)</td><td>มุมสูงมองลงพื้น ให้รกจริงๆ</td><td>5 วิ</td></tr>
+<tr><td>2</td><td><b>ก่อน/หลัง มุมเดียวกัน</b></td><td>ตั้งขาตั้งกล้องที่เดิม ถ่ายตอนรก แล้วถ่ายอีกครั้งตอนเรียบร้อย ห้ามขยับกล้อง</td><td>5 วิ ต่อภาพ</td></tr>
+<tr><td>3</td><td><b>ใช้งานจริง</b> เก็บรองเท้าเข้าชั้นจนหมด</td><td>ถ่ายยาวต่อเนื่อง Claude เร่งความเร็วเอง</td><td>30 ถึง 60 วิ</td></tr>
+<tr><td>4</td><td><b>จุดเด่นระยะใกล้</b> เปิดฝาด้วยนิ้วเดียว</td><td>ใกล้ๆ ด้านข้างเฉียง</td><td>5 ถึง 8 วิ</td></tr>
+<tr><td>5</td><td><b>พิสูจน์</b> ใส่รองเท้าคู่ใหญ่, กดทดสอบความแข็งแรง</td><td>ให้เห็นว่าใช้ได้จริง</td><td>5 วิ</td></tr>
+<tr><td>6</td><td><b>ปิดท้าย</b> กล้องค่อยๆ ถอยออก</td><td>เดินถอยช้าๆ จนเห็นภาพรวมที่เรียบร้อย</td><td>5 ถึง 8 วิ</td></tr>
+</tbody></table></div>
+<h3>กติกาตอนถ่าย</h3>
+<ul>
+  <li><b>แนวตั้ง</b> 1080p ขึ้นไป 30 หรือ 60 fps ถือให้นิ่ง ถ่ายกลางวัน</li>
+  <li><b>ห้ามมีหน้าคนในเฟรม</b> มือกับเท้าได้ ถ้าเผลอติดหน้า Claude จะครอปเหลือครึ่งล่างให้</li>
+  <li><b>พื้นหลังโล่ง</b> ไม่มีทีวีเปิดอยู่ ไม่มีโลโก้แบรนด์อื่น (ทีวีเปิดโฆษณาของแบรนด์สินค้าเองถือว่าไม่เป็นไร)</li>
+  <li>ถ่ายแต่ละช็อตยาวเกินที่ต้องใช้ไว้หน่อย เผื่อตัด</li>
+  <li><b>ช็อตที่ขายได้มากที่สุดคือช็อตพิสูจน์</b> เช่น ราดน้ำแล้วพรมซับหาย, เท้าถูไปมาแล้วพรมไม่ขยับ ถ้าไม่มีช็อตนี้ คลิปต้อง "เล่าเอา" และแรงน้อยลงมาก</li>
+  <li>ส่งมาพร้อม <b>แคปจอหน้าสินค้าที่จะปัก</b> (ราคา ตัวเลือก รุ่น) เพื่อให้บทตรงกับลิงก์</li>
+</ul>
+<div class="note warn"><b>สินค้าเดียวกัน ลงคนละบัญชี ต้องถ่ายใหม่</b>ถ้าเคยลงสินค้านี้ในบัญชีอื่นแล้ว ให้ถ่ายใหม่ทั้งหมดด้วยมุมใหม่ ไม่งั้น TikTok อาจมองเป็นคลิปซ้ำ ดูยอด 2 วันหลังลง ถ้าค้างหลักร้อยแปลว่าน่าจะโดน</div>
+
+<!-- 5 SCRIPT -->
+<h2 id="script"><span class="n">5</span>เขียนบท</h2>
+<p class="sub">Claude ร่างเป็นตาราง บรรทัดพูดคู่กับช็อต แล้วส่งให้เจ้าของดูก่อนทำเสียงเสมอ</p>
+<div class="pre"><div class="lbl">ตัวอย่าง script_draft.md (เบาะรองแขนเก้าอี้ 31 วินาที)</div><pre>ข้อมูลยืนยันจากซองสินค้า: Memory Foam 100%, Soft Plush Fabric, Built-in Strap
+ไม่พูด: ถอดซักได้ (ยังไม่ได้ยืนยัน)
+เลี่ยงคำที่ RVC เพี้ยน: ทั้ง, ขึ้น
+
+1. ที่วางแขนเก้าอี้ผมหนังลอกจนเละแบบนี้ แต่ผมไม่ได้ซื้อเก้าอี้ใหม่นะครับ
+   ภาพ: หนังลอก
+2. ผมใช้เบาะรองแขนสวมทับแทน ได้มาเป็นคู่ ซ้ายขวา
+   ภาพ: เก้าอี้ทั้งตัว เห็นเบาะสองข้าง
+3. ข้างในเป็นเมมโมรี่โฟม กดลงไปแล้วมันค่อยๆ คืนตัว
+   ภาพ: มือกดเบาะ
+4. ผ้าข้างนอกก็นุ่มมือมาก
+   ภาพ: มือลูบ
+5. ข้างใต้มีปุ่มกันลื่น กับสายรัดสองเส้น
+   ภาพ: ใต้เบาะ
+6. รัดเข้ากับที่วางแขนเดิม นั่งขยับไปมาก็ไม่เลื่อนหลุด
+   ภาพ: เบาะติดแน่นกับที่วางแขน
+7. สวมเสร็จ รอยลอกมองไม่เห็นเลย เก้าอี้ดูเหมือนใหม่
+   ภาพ: เบาะหน้าโต๊ะ
+8. ตอนนี้ผมวางแขนพิมพ์งานได้ยาวๆ ศอกก็ไม่เจ็บแล้วครับ
+   ภาพ: ศอกบนเบาะ
+9. ใครที่วางแขนลอกเหมือนผม กดตะกร้าได้เลยครับ
+   ภาพ: นั่งทำงาน</pre></div>
+<h3>กติกาบท</h3>
+<div class="lesson"><div class="k">1</div><div><h4>เปิดด้วยปัญหา ไม่ใช่ชื่อสินค้า</h4><p>หัวคลิปที่เป็นโฆษณาโต้งๆ คนปัดหนีใน 2 วินาทีแรก ฮุคที่ได้ผล เช่น "รู้งี้ซื้อตั้งนานแล้ว" หรือโชว์ปัญหาก่อนแล้วค่อยเฉลย</p></div></div>
+<div class="lesson"><div class="k">2</div><div><h4>ไม่เกิน 11 บรรทัด ความยาว 28 ถึง 38 วินาที</h4><p>1 บรรทัดได้เสียงประมาณ 3.2 วินาที ร่างยาวกว่านี้ต้องตัดทิ้งหลังเจนเสียง เสียโควตาเปล่า</p></div></div>
+<div class="lesson"><div class="k">3</div><div><h4>พูดเฉพาะสิ่งที่ยืนยันแล้ว</h4><p>ห้ามเดาจากภาพ (เคยเขียนว่าชั้นวางถอดแยกชั้นได้ แต่จริงเป็นชิ้นเดียว ต้องเจนเสียงใหม่) ห้ามเชื่อชื่อสินค้าในร้าน (ชื่อเขียนว่า "แบบเลื่อนได้" แต่ไม่ใช่ลิ้นชัก) ห้ามพูดตัวเลขโฆษณาของร้านที่ไม่ได้วัดเอง (ใช้ "มันหนามาก" แทน "หนา 8 มิล")</p></div></div>
+<div class="lesson"><div class="k">4</div><div><h4>เอาแค่จุดเด่นที่คนใช้รู้สึกได้ ไม่ยัดสเปก</h4><p>ตัดค่า Ra, อุณหภูมิสี, วัตต์ ทิ้งหมด สินค้าหลายแบบให้พูดว่า "ตัวที่เราได้มา..." และ "มีให้เลือกหลายแบบ"</p></div></div>
+<div class="lesson"><div class="k">5</div><div><h4>ราคา: เทียบกับตลาด แทนคำชมลอยๆ</h4><p>"ราคาน่ารัก" ใช้ซ้ำจนเบื่อแล้ว ใช้แบบ "ฟีเจอร์ครบแบบตัวแพง แต่ถูกกว่ารุ่นอื่นเป็นพัน" แต่ต้องเช็กราคาคู่แข่งจริงก่อนพูด</p></div></div>
+<div class="lesson"><div class="k">6</div><div><h4>ปิดด้วยเสียงชวนกด 1 ประโยค ไม่มีการ์ดท้าย ไม่มีป้ายชื่อสินค้า</h4><p>คลิปที่ได้ 77.2K คือคลิปที่ตัดการ์ดท้ายและป้ายชื่อออก ถ้าลง FB ด้วย ให้พูดคลุมทั้ง 2 ทาง: "ลิงก์ในคอมเมนต์ หรือกดตะกร้าที่ปักไว้"</p></div></div>
+<div class="lesson"><div class="k">7</div><div><h4>ห้ามโชว์เกินจริง</h4><p>ไมค์ที่เสียงไม่ดีจริง ก็ไม่พูดเรื่องคุณภาพเสียงเลย ห้ามปรุงเสียงหรือภาพให้ดีกว่าของจริง ถ้าฉลากสินค้าดูน่าสงสัย ห้ามให้เห็นฉลากในคลิป และเช็กว่าลิงก์ที่ปักเป็นร้านและรุ่นเดียวกับที่ถ่าย</p></div></div>
+<div class="lesson"><div class="k">8</div><div><h4>เลือกคำให้เข้ากับของ</h4><p>"ติดใจ" ใช้กับของสิ้นเปลืองที่ซื้อซ้ำ (ทิชชู่ ของกิน) ไม่ใช้กับของที่ซื้อครั้งเดียวใช้ยาว (พรม ชั้นวาง) เขียนเป็นภาษาพูดจริง เติม "นะ มัน เลย" ได้ Claude ใช้สกิล thai-shorts-voice ช่วยให้บทฟังเป็นธรรมชาติ</p></div></div>
+
+<!-- 6 VOICE -->
+<h2 id="voice"><span class="n">6</span>ทำเสียงพากย์</h2>
+<p class="sub">สคริปต์ <code>make_vo.py</code> ทำทุกขั้นต่อกันอัตโนมัติ สั่งครั้งเดียวได้ไฟล์เสียงพร้อมใช้</p>
+<div class="flow">
+  <div>Gemini TTS<small><code>gemini-3.8-flash-tts</code> เสียง Puck ส่งทั้งบทใน 1 request</small></div>
+  <div>ตัดเสียงป๊อก<small>สแกนหาช่วงเสียงแตกเกือบ 0 dB ทั้งไฟล์ แล้วตัดทิ้ง (clean_vo.py)</small></div>
+  <div>แปลงเสียง RVC<small>Applio โมเดลเสียงเจ้าของ ค่าดูข้อ 7</small></div>
+  <div>EQ + ความดัง<small>150 Hz -2 dB, 1.8 kHz +2.5 dB, 3.5 kHz +3.5 dB แล้วปรับเป็น -20.8 LUFS + limiter</small></div>
+  <div>ลบลมหายใจ<small>3 ชั้น: debreath, vo_gate, breath_sweep (ลมหายใจเบากว่าเสียงพูดแค่ 12 ถึง 25 dB จับยาก)</small></div>
+  <div>ถอดเสียง<small>faster-whisper large-v3 บน GPU ได้เวลาทุกคำ และเช็กคำเพี้ยน</small></div>
+</div>
+<h3>ตั้งค่า Gemini TTS</h3>
+<ul>
+  <li><b>โมเดล:</b> <code>gemini-3.8-flash-tts</code> ผ่าน Gemini API (ใช้ API key บัญชีส่วนตัว โควตาประมาณ 10 ครั้งต่อวัน)</li>
+  <li><b>เสียงที่ใช้:</b> Puck (ผู้ชาย เป็นฐานให้ RVC), Aoede (ผู้หญิงไทย ใช้กับเพจล้วงตะกร้า ไม่แปลง), Achird (ผู้ชายเป็นกันเอง คลิปแรกๆ)</li>
+  <li><b>ส่งทั้งบทใน 1 request</b> ประหยัดโควตา ถ้าทำหลายคลิปพร้อมกัน รวมบททุกคลิปเจนครั้งเดียวแล้วค่อยหั่นแยก</li>
+  <li><b>กำกับน้ำเสียง:</b> รุ่น 3.8 ไม่รับ <code>systemInstruction</code> (ขึ้น error 400) ให้ใส่หัวข้อในตัวข้อความแทน แบบนี้มันจะไม่อ่านคำสั่งออกเสียง:</li>
+</ul>
+<div class="pre"><div class="lbl">รูปแบบข้อความที่ส่งให้ TTS</div><pre>### DIRECTOR'S NOTES
+ผู้ชายไทยวัย 30 เล่าของที่ซื้อมาใช้เองให้เพื่อนฟัง น้ำเสียงเป็นกันเอง กระตือรือร้นนิดๆ ไม่ใช่เสียงโฆษณา
+
+### TRANSCRIPT
+ที่วางแขนเก้าอี้ผมหนังลอกจนเละแบบนี้ แต่ผมไม่ได้ซื้อเก้าอี้ใหม่นะครับ ...</pre></div>
+<div class="note bad"><b>เสียงป๊อกและลมหายใจ ต้องเช็กทุกคลิป</b>Gemini TTS แถมเสียงแตก 0 dB ประมาณ 0.13 วินาทีที่ท้ายไฟล์แทบทุกครั้ง (บางทีอยู่กลางไฟล์) ฟังเหมือนไมค์ช็อต และ RVC ทำให้ได้ยินเสียงหายใจระหว่างประโยค ทั้งสองอย่างเจ้าของติมาซ้ำหลายรอบ จึงใส่ในสคริปต์ให้ทำอัตโนมัติทุกครั้ง และวัด peak ท้ายคลิปก่อนส่งอีกรอบ</div>
+<h3>ทำไมไม่อัดเสียงจริงเอง</h3>
+<p>ลองแล้ว (สคริปต์อัดทีละบรรทัดแบบดับเบิลคลิก) เจ้าของฟังแล้วว่าจังหวะเว้นวรรคและน้ำเสียงไม่ดีเท่า TTS จึงใช้วิธี <b>ให้ TTS พูด แล้วเปลี่ยนเนื้อเสียงเป็นของเจ้าของด้วย RVC</b> ได้ทั้งจังหวะที่ลื่นและเสียงที่เป็นตัวเอง</p>
+
+<!-- 7 RVC -->
+<h2 id="rvc"><span class="n">7</span>เทรนเสียงตัวเอง (RVC)</h2>
+<p class="sub">RVC (Retrieval-based Voice Conversion) เปลี่ยนเนื้อเสียงของไฟล์หนึ่งให้เป็นเสียงอีกคน โดยคงคำและจังหวะเดิมไว้ ใช้ผ่านโปรแกรม Applio รันในเครื่องฟรี ไม่จำกัดจำนวนครั้ง</p>
+<h3>ขั้นตอนเทรน</h3>
+<ol>
+  <li><b>อัดเสียงอ่าน 15 นาที</b> ใช้บทจากคลิปเก่า 15 ย่อหน้า (ประมาณ 8,900 ตัวอักษร) อ่านด้วยน้ำเสียงเดียวกับที่จะใช้พากย์ ห้องเงียบ ไมค์ USB ตัวเดียวกันทุกรอบ (ที่ใช้คือ Fifine AM8)</li>
+  <li><b>เทรนใน Applio</b> 300 epoch เซฟทุก 50 epoch ใช้เวลาประมาณ 1 ชั่วโมงกว่าบนการ์ดจอ RTX 4060 Ti</li>
+  <li><b>ฟังเทียบทีละ checkpoint</b> (50, 100, 150 ...) กับบทเดียวกัน แล้วให้เจ้าของเลือกเอง ตัวที่เลือกคือ <b>150 epoch</b> ตัวที่เทรนนานกว่านั้นไม่ได้ดีขึ้น</li>
+  <li><b>ลองค่า index และ protect หลายแบบ</b> ให้เจ้าของฟังเทียบ แล้วล็อกค่าไว้ในสคริปต์</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>ค่า</th><th>ที่ใช้</th><th>เหตุผล</th></tr></thead>
+<tbody>
+<tr><td>โมเดล</td><td><code>bigspeech_150e_8250s.pth</code></td><td>เทรนจากเสียงพูด 15.4 นาที เลือก checkpoint 150 epoch</td></tr>
+<tr><td>pitch</td><td>0</td><td>TTS ฐานเป็นเสียงผู้ชายอยู่แล้ว (Puck) ไม่ต้องเลื่อนคีย์</td></tr>
+<tr><td>f0 method</td><td>rmvpe</td><td>จับระดับเสียงแม่นและเร็ว</td></tr>
+<tr><td>embedder</td><td>contentvec</td><td>ค่ามาตรฐานของ Applio</td></tr>
+<tr><td>index rate</td><td>0 (ไม่ใช้ index)</td><td>ตอนใช้ index 0.5 อ่านเพี้ยน เช่น "สตาร์ทติด" กลายเป็น "สตาร์ติก"</td></tr>
+<tr><td>protect</td><td>0.5</td><td>เก็บพยัญชนะจาก TTS ไว้มากขึ้น คำชัดขึ้น</td></tr>
+<tr><td>หลังแปลง</td><td>EQ + -20.8 LUFS</td><td>เสียงจากโมเดลใหม่เบากว่าเดิมประมาณ 6 dB และทุ้มไป</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>บทเรียน: ต้องเทรนจากเสียงพูด ไม่ใช่เสียงร้อง</b>โมเดลแรกเทรนจากเสียงร้องเพลง 13 นาที ใช้พากย์แล้วปลายประโยคสั่นและขาด ต้องอัดเสียงอ่านใหม่แล้วเทรนโมเดลแยก (เก็บโมเดลเสียงร้องไว้ใช้กับเพลงต่างหาก)</div>
+<h3>คำที่ RVC แปลงเพี้ยน (เลี่ยงตั้งแต่ตอนเขียนบท)</h3>
+<ul>
+  <li>"นิ้ว" และคำที่มีสระ "ือ" เช่น "เต็มมือ" (เคยฟังเป็นคำหยาบ)</li>
+  <li>"ทั้ง", "ขึ้น"</li>
+  <li>"ข้าว" ฟังเป็น "ห้าว", "งู" ฟังเป็น "หมู"</li>
+</ul>
+<p>หลังแปลงทุกครั้ง Claude ถอดเสียงด้วย whisper เทียบกับบท ถ้าคำสำคัญเพี้ยน ให้เปลี่ยนคำแล้วเจนใหม่เฉพาะประโยคนั้น และบอกเจ้าของตรงๆ ว่าคำไหนต้องฟังเช็ก</p>
+<div class="note acc"><b>สิ่งที่ต้องรู้ถ้าตั้งในเครื่องใหม่</b>Applio และ faiss เปิดไฟล์ในโฟลเดอร์ชื่อภาษาไทยไม่ได้ (index หายเงียบๆ ไม่มี error) ให้ก๊อปไฟล์ .pth และ .index ไปไว้ path ภาษาอังกฤษก่อน เช่น <code>%LOCALAPPDATA%\rvc_cache\</code> ตอนเทรนให้รันด้วย <code>PYTHONUTF8=1</code></div>
+
+<!-- 8 EDIT -->
+<h2 id="edit"><span class="n">8</span>ประกอบคลิป</h2>
+<p>แต่ละคลิปมี <code>build.py</code> สั้นๆ บอกแค่ว่าช่วงไหนของเสียงใช้ช็อตไหน แล้วเรียกตัวประกอบกลาง (<code>recap_build.py</code>) ให้ทำที่เหลือ</p>
+<div class="pre"><div class="lbl">build.py (ย่อ)</div><pre>CAPS = json.load(open("caps_timed.json"))      # ซับพร้อมเวลา จาก whisper
+C = lambda i: CAPS[i][0]                        # เวลาเริ่มของซับบรรทัดที่ i
+SHOTS = [
+    # เริ่ม   จบ     ไฟล์      เริ่มที่วิ  วิธีวาง
+    (0.0,   C(2),  "155551", 3.0,  "cover"),   # หนังที่วางแขนลอก
+    (C(2),  C(4),  "204225", 0.0,  "cover"),   # เก้าอี้ทั้งตัว
+    (C(4),  C(6),  "204225", 9.5,  "cover"),   # มือกดเบาะ
+    ...
+]
+KB = 0.0                                        # ไม่ซูม ไม่สั่น ไม่เด้ง
+BGM, BGM_TARGET = "Wallpaper.mp3", -26          # เพลง CC BY ดังประมาณ -26 LUFS</pre></div>
+<ul>
+  <li><b>ภาพ</b> 1080x1920 ตัดตามจังหวะประโยค ภาพนิ่งสนิท ไม่ใช้ซูม สั่น หรือแฟลช (เจ้าของบอกว่าปวดตา)</li>
+  <li><b>ซับไทย</b> เรนเดอร์ด้วย Chrome headless เป็น PNG โปร่งใส แล้ว overlay ทับ ห้ามใช้ไฟล์ .ass/subtitles ของ ffmpeg เพราะวรรณยุกต์บนสระหาย ("ที่" กลายเป็น "ที")</li>
+  <li>ซับวางที่ความสูงประมาณ y=1230 ไม่ให้โดนแถบปุ่มของ TikTok ทับ ไม่เกิน 3 บรรทัดต่อครั้ง ตัวเลขเป็นเลขอารบิก</li>
+  <li>ตัดบรรทัดเฉพาะตรงเว้นวรรค (ห่อแต่ละก้อนคำด้วย span แบบ nowrap) เพราะ Chrome ตัดคำไทยกลางคำ ชื่ออังกฤษที่มีเว้นวรรคให้ใช้ non-breaking space</li>
+  <li><b>เพลง</b> ใช้เพลงที่มีสิทธิ์ เช่น Kevin MacLeod (incompetech.com, CC BY 4.0) แล้วใส่เครดิตในแคปชัน ฟอนต์ซับต้องมีไลเซนส์ใช้เชิงพาณิชย์</li>
+  <li><b>ประโยคที่พูดถึงการพับ/กาง/ขนาด</b> ใช้ภาพหน้าสินค้าลอยบนฟุตเทจเบลอได้ ถ้าไม่มีช็อตจริง</li>
+</ul>
+
+<!-- 9 QA -->
+<h2 id="qa"><span class="n">9</span>ตรวจก่อนส่งให้เจ้าของ</h2>
+<div class="grid g2">
+  <div class="card"><b>ภาพ</b><ul style="margin:8px 0 0">
+    <li>ทำ contact sheet ทุกช็อตหลัง build (ffmpeg tile) เช็กว่าภาพตรงกับประโยค เคยเจอประโยค "เปิดคอมปุ๊บไฟติดเอง" แต่ภาพเป็นมือจับรีโมท</li>
+    <li>ไม่มีช็อตมุมซ้ำติดกัน ไม่จบคลิปด้วยช็อตมืด</li>
+    <li>ไม่มีหน้าคน ไม่มีทีวี ไม่มีโลโก้แบรนด์อื่น</li>
+  </ul></div>
+  <div class="card"><b>เสียงและซับ</b><ul style="margin:8px 0 0">
+    <li>ซูมดูซับทุกบรรทัด (ดูภาพย่อแล้วมองไม่เห็นวรรณยุกต์หาย)</li>
+    <li>วัด peak ช่วงท้ายคลิป ต้องไม่มีเสียงป๊อก ฟังหาลมหายใจ</li>
+    <li>เทียบคำที่ whisper ถอดได้กับบท แล้วแจ้งคำเสี่ยงให้เจ้าของฟังเช็ก</li>
+    <li>ความยาวจริงตรงกับเป้า 28 ถึง 38 วินาที</li>
+  </ul></div>
+</div>
+
+<!-- 10 POST -->
+<h2 id="post"><span class="n">10</span>โพสต์ + ปักตะกร้า</h2>
+<div class="tbl"><table>
+<thead><tr><th>แพลตฟอร์ม</th><th>เงื่อนไข</th><th>วิธีใส่ลิงก์</th></tr></thead>
+<tbody>
+<tr><td>TikTok</td><td>ต้องมีผู้ติดตาม 1,000 คนก่อนถึงจะปักตะกร้าได้ (ระหว่างนั้นลงคลิปที่ไม่ขายของปั๊มยอด เช่น ตัดคลิปกระแส)</td><td>เพิ่มสินค้าเข้า Showcase ก่อน แล้วกดเพิ่มลิงก์สินค้าตอนโพสต์</td></tr>
+<tr><td>Shopee Video</td><td>ใช้บัญชี Shopee Affiliate</td><td>ปักสินค้าตอนอัป</td></tr>
+<tr><td>Facebook Reels</td><td>ใช้ลิงก์ Shopee Affiliate</td><td><b>ใส่ลิงก์ที่คอมเมนต์เท่านั้น</b> ใส่ในคำบรรยายจะโดนจำกัดการมองเห็น</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>ใส่ Sub ID ทุกลิงก์</b> (Shopee Affiliate เมนูลิงก์ที่กำหนดเอง) เช่น <code>mr4_clip01_comment</code> จะรู้ว่าคลิปไหนทำเงิน ไม่ต้องเดา</li>
+  <li>เลือกสินค้าที่มี <b>EXTRACOMM</b> (ค่าคอมที่ร้านออกเพิ่ม) ค่าคอมพื้นฐานของ Shopee น้อยมาก</li>
+  <li>ก่อนโพสต์ เช็กว่าลิงก์เป็นร้าน รุ่น และสีเดียวกับที่ถ่าย และสินค้ายังมีสต็อก</li>
+  <li>ระหว่างคลิปกำลังกระจาย <b>ห้ามแก้แคปชันหรือลบแล้วอัปใหม่</b></li>
+  <li><b>ยังไม่ยิงแอด</b> จนกว่าจะมีคลิปที่พิสูจน์แล้วว่าขายได้ ถ้าจะยิงให้ใช้ Ads Manager เป้าหมาย Traffic ไม่ใช่ปุ่ม Boost</li>
+</ul>
+<div class="pre"><div class="lbl">ตัวอย่าง UPLOAD.md ที่ Claude เตรียมให้</div><pre>ชื่อคลิป: ที่วางแขนเก้าอี้หนังลอก ไม่ต้องซื้อเก้าอี้ใหม่ สวมเบาะรองแขนทับได้เลย
+
+แคปชัน:
+ที่วางแขนเก้าอี้หนังลอก ไม่ต้องซื้อเก้าอี้ใหม่ครับ 🪑 เบาะรองแขนตัวนี้สวมทับได้เลย ข้างในเป็นเมมโมรี่โฟม
+ผ้านุ่มมือ ข้างใต้มีปุ่มกันลื่นกับสายรัด 2 เส้น นั่งขยับไปมาก็ไม่หลุด ได้มาเป็นคู่ซ้ายขวา กดตะกร้าได้เลยครับ 🧺
+🎵 เพลง "Wallpaper" Kevin MacLeod (incompetech.com) Licensed under CC BY 4.0
+#เบาะรองแขน #ที่วางแขนเก้าอี้ #จัดโต๊ะคอม #workfromhome #TikTokShop
+
+ตอนโพสต์:
+- เพิ่มลิงก์สินค้าจาก Showcase เช็คว่าเป็นร้านเดียวกัน สีดำ แบบคู่
+- ห้ามเขียนว่าปลอกถอดซักได้ (ยังไม่ได้ยืนยัน)
+- อีก 2 วันเช็คยอดวิว</pre></div>
+
+<!-- 11 MEASURE -->
+<h2 id="measure"><span class="n">11</span>วัดผล</h2>
+<ul>
+  <li><b>ดูยอด 2 วันหลังลง</b> ถ้าค้างหลักร้อยทั้งที่คลิปอื่นไปได้ อาจโดนมองว่าซ้ำ</li>
+  <li><b>dashboard ของ TikTok Shop ช้า 1 ถึง 2 วัน</b> แท็บ Today เท่านั้นที่เป็นข้อมูลสด หน้าอื่นตัดข้อมูลถึงแค่เมื่อวาน อย่าตกใจว่าคลิปดังแต่ยอดไม่ขึ้น</li>
+  <li>"Views" ในหน้า Shop นับเฉพาะคลิปที่ปักตะกร้า ไม่ใช่วิวทั้งช่อง</li>
+  <li>ค่าคอมเป็นยอดประมาณการ จ่ายจริงหลังลูกค้ายืนยันรับของ (ประมาณ 15 วัน) ถ้าคืนของ ยอดหายได้ ส่วน Est. rewards กับ Est. commission เป็นคนละกระเป๋า ห้ามบวกกัน</li>
+  <li>นับยอดแบบคลิกแล้วซื้อภายใน 7 วัน คลิปดังจะทยอยมีออร์เดอร์ไปอีกเป็นสัปดาห์</li>
+  <li>ตัวเลขที่ควรดู: คนเห็น → คนกด (CTR) → คนซื้อ (CVR) ถ้า CTR ต่ำ แก้ที่ประโยคชวนกด ถ้า CVR ต่ำ แก้ที่การเลือกสินค้าหรือราคา</li>
+</ul>
+
+<!-- 12 TOOLS -->
+<h2 id="tools"><span class="n">12</span>เครื่องมือ + โมเดลทั้งหมด</h2>
+<div class="tbl"><table>
+<thead><tr><th>ส่วน</th><th>เครื่องมือ / โมเดล</th><th>ใช้ทำอะไร</th><th>ค่าใช้จ่าย</th></tr></thead>
+<tbody>
+<tr><td>ผู้ช่วยหลัก</td><td>Claude Code ใน VS Code</td><td>ดูฟุตเทจ เขียนบท เขียนและรันสคริปต์ทั้งหมด ตรวจงาน</td><td>แพ็กเกจ Claude แบบเสียเงิน</td></tr>
+<tr><td>เสียงพากย์</td><td>Gemini API <code>gemini-3.8-flash-tts</code> เสียง Puck, Aoede, Achird</td><td>อ่านบทภาษาไทยเป็นเสียง</td><td>ฟรีตามโควตา (ประมาณ 10 ครั้งต่อวัน)</td></tr>
+<tr><td>แปลงเสียง</td><td>RVC ผ่าน <b>Applio</b> (f0 rmvpe, embedder contentvec)</td><td>เปลี่ยนเสียง TTS เป็นเสียงเจ้าของ</td><td>ฟรี รันในเครื่อง</td></tr>
+<tr><td>ถอดเสียง</td><td><b>faster-whisper large-v3</b> บน GPU (cuda, float16)</td><td>เวลาของทุกคำสำหรับซับ และตรวจคำเพี้ยน</td><td>ฟรี รันในเครื่อง</td></tr>
+<tr><td>ตัดต่อ</td><td>ffmpeg + Python</td><td>ตัด ครอป ต่อช็อต ผสมเสียง วัดความดัง ทำ contact sheet</td><td>ฟรี</td></tr>
+<tr><td>ซับไทย</td><td>Chrome headless</td><td>เรนเดอร์ซับเป็น PNG ให้วรรณยุกต์ครบ</td><td>ฟรี</td></tr>
+<tr><td>เพลง</td><td>Kevin MacLeod (incompetech.com)</td><td>เพลงประกอบ CC BY 4.0 ใส่เครดิต</td><td>ฟรี</td></tr>
+<tr><td>ไมค์ (เทรนเสียง)</td><td>Fifine AM8 (USB)</td><td>อัดเสียงอ่าน 15 นาทีไว้เทรน RVC</td><td>ซื้อครั้งเดียว</td></tr>
+<tr><td>คอม</td><td>การ์ดจอ NVIDIA RTX 4060 Ti</td><td>เทรน RVC, แปลงเสียง, whisper (ใช้ GPU ทั้งหมด)</td><td>มีอยู่แล้ว</td></tr>
+</tbody></table></div>
+<p>ต้นทุนต่อคลิปเกือบเป็นศูนย์ เพราะภาพถ่ายเอง เสียงใช้โควตาฟรี ส่วนแปลงเสียงและถอดเสียงรันในเครื่อง</p>
+<details><summary>ทางที่ลองแล้วพักไว้: ทำคลิปจากรูปหน้าร้านล้วน (ไม่ถ่ายเอง)</summary>
+<p>ลองเอาภาพแคปหน้าสินค้า 6 รูป จัดลง 9:16 แล้วพากย์ทับ ได้คลิป 26 วินาที แต่เจ้าของดูแล้วยังไม่ชอบ บทแบบนี้ห้ามอ้างว่าใช้เอง ระบบ Shopee Open API ที่จะดึงสินค้าอัตโนมัติก็ขอไม่ได้ (ต้องมีมากกว่า 1,000 ออร์เดอร์ต่อเดือน) และห้ามดึงข้อมูลจากหน้าเว็บ Shopee ด้วยบอท จึงกลับมาใช้วิธีถ่ายของจริง</p>
+</details>
+
+<!-- 13 TRAPS -->
+<h2 id="traps"><span class="n">13</span>กับดักที่เจอ (เสียเวลาไปแล้ว ไม่ต้องเจอซ้ำ)</h2>
+<div class="lesson"><div class="k">1</div><div><h4>ไฟล์มือถือมีค่า rotation</h4><p>ffprobe บอก 1920x1080 แต่จริงเป็นแนวตั้ง ffmpeg หมุนให้เองตอนอ่าน อย่าเชื่อค่ากว้างยาวดิบ</p></div></div>
+<div class="lesson"><div class="k">2</div><div><h4>overlay รูปซับต้องมี -loop 1 ทุกอัน</h4><p>ไม่งั้นซับขึ้นแค่ประโยคแรก ffmpeg ไม่ฟ้อง error เลย และต้องใส่ -t ความยาวรวมด้วย</p></div></div>
+<div class="lesson"><div class="k">3</div><div><h4>โฟลเดอร์ชื่อไทยบน Windows</h4><p>subprocess พังเพราะ encoding ให้ใส่ encoding="utf-8", errors="replace" ทุกที่ และ ffmpeg drawtext ทำให้ค้างในเครื่องนี้ ห้ามใช้ทำ timestamp บน contact sheet</p></div></div>
+<div class="lesson"><div class="k">4</div><div><h4>ffmpeg ค้างตอนรันหลายคลิปพร้อมกันเบื้องหลัง</h4><p>รันทีละคลิป และส่ง stdin เป็น /dev/null</p></div></div>
+<div class="lesson"><div class="k">5</div><div><h4>Gemini TTS อ่านข้าม หรือ error invalid argument</h4><p>ถอดเสียงเทียบบททุกครั้ง ถ้า error ให้เปลี่ยนถ้อยคำเล็กน้อยแล้วเจนใหม่</p></div></div>
+<div class="lesson"><div class="k">6</div><div><h4>whisper บน GPU หา cublas ไม่เจอ</h4><p>ต้อง import torch ก่อน หรือเพิ่มโฟลเดอร์ nvidia/*/bin เข้า PATH และ add_dll_directory</p></div></div>
+<div class="lesson"><div class="k">7</div><div><h4>หาช่วงฟุตเทจเร็วๆ</h4><p>ใช้ signalstats วัดความสว่างทุก 0.5 วินาที รู้เลยว่าไฟติดช่วงไหน มือหายไปตอนไหน ไม่ต้องนั่งดูทั้งคลิป</p></div></div>
+
+<!-- 14 PROMPTS -->
+<h2 id="prompts"><span class="n">14</span>ประโยคสั่ง Claude</h2>
+<div class="pre"><div class="lbl">1. ก่อนถ่าย</div><pre>จะทำคลิปปักตะกร้าสินค้า [ชื่อสินค้า] ที่ซื้อมาใช้เอง ช่วยเขียน SHOTLIST.md ในโฟลเดอร์ shop/[รหัส]_[ชื่อ]/
+เปิดด้วยปัญหา มีช็อตก่อน/หลัง และช็อตพิสูจน์ว่าใช้ได้จริง ห้ามเห็นหน้าคน แต่ละช็อตบอกมุมและความยาว</pre><button class="copy">คัดลอก</button></div>
+<div class="pre"><div class="lbl">2. หลังวางไฟล์ใน raw/</div><pre>วางฟุตเทจใน raw/ กับแคปหน้าสินค้าแล้ว ดูทุกไฟล์ทำ contact sheet บอกช่วงที่ใช้ได้ ช่วงที่เห็นหน้าหรือมีทีวี
+แล้วถามฉันเรื่องข้อเท็จจริงของสินค้าที่ยังไม่แน่ใจก่อน (ประกอบยังไง มีกี่แบบ จุดขายไหนจริง) ยังไม่ต้องเขียนบท</pre><button class="copy">คัดลอก</button></div>
+<div class="pre"><div class="lbl">3. ร่างบท</div><pre>ร่างบทเป็นตารางใน script_draft.md ไม่เกิน 11 บรรทัด จับคู่แต่ละบรรทัดกับช็อต เปิดด้วยปัญหา
+พูดเฉพาะที่ยืนยันแล้ว ไม่ยัดสเปก เลี่ยงคำที่ RVC เพี้ยน ปิดด้วยประโยคชวนกดตะกร้า 1 ประโยค ใช้สกิล thai-shorts-voice</pre><button class="copy">คัดลอก</button></div>
+<div class="pre"><div class="lbl">4. หลังอนุมัติบท</div><pre>บทผ่านแล้ว ทำเสียงด้วย make_vo.py (Puck แล้วแปลงเสียงด้วย RVC) ตัดเสียงป๊อก ลบลมหายใจ ถอดเสียงเช็คคำเพี้ยน
+แล้วประกอบคลิปตาม build.py ทำ contact sheet ตรวจทุกช็อต ซูมดูซับ เสร็จแล้วเขียน UPLOAD.md พร้อมแคปชันและเช็คลิสต์ปักตะกร้า</pre><button class="copy">คัดลอก</button></div>
+
+<footer>
+  <p><b>หมายเหตุ</b> ตัวเลขและราคาเป็นของช่วง ส.ค. ถึง ธ.ค. 2569 กฎของ TikTok, Shopee และ Facebook รวมทั้งโควตาของ Gemini เปลี่ยนได้ตลอด ให้เช็กของจริงก่อนใช้ โมเดลเสียงที่เทรนจากเสียงเจ้าของเป็นของส่วนตัว ไม่แจก ถ้าจะทำต่อให้เทรนจากเสียงของคนที่จะเป็นเสียงช่องเอง และใช้เสียงคนอื่นได้เฉพาะเมื่อเจ้าของเสียงอนุญาต</p>
+  <p>ห้ามแจกต่อหรือเผยแพร่โดยไม่ได้รับอนุญาต</p>
+</footer>
+</main>
+</div>
+<button class="theme" id="theme" aria-label="สลับธีม">◐ ธีม</button>
+<script>
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  const txt = b.parentElement.querySelector("pre").innerText;
+  try { await navigator.clipboard.writeText(txt); b.textContent = "คัดลอกแล้ว ✓"; }
+  catch (e) { b.textContent = "คัดลอกไม่ได้"; }
+  setTimeout(() => b.textContent = "คัดลอก", 1600);
+}));
+const root = document.documentElement;
+try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch (e) {}
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
